@@ -494,7 +494,7 @@ class ReportGenerator:
 
     def __init__(self):
         """Initialize with Jinja2 environment."""
-        self._env = Environment(loader=BaseLoader())
+        self._env = Environment(loader=BaseLoader(), autoescape=True)
         self._env.filters["format_bytes"] = format_bytes
 
     def render_html(self, report: ForensicReport) -> str:
